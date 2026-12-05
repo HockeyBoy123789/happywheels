@@ -1,4 +1,7 @@
 .godot/
+build/
+tests/out/
 *.tmp
 screenshots/
 .DS_Store
+docs/*.import

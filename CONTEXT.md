@@ -18,6 +18,11 @@ All code and art are original. No assets are ripped from the original game.
 ```
 Or open the folder in Godot: `~/Applications/Godot.app/Contents/MacOS/Godot --path .`
 
+**Download (macOS):** the standalone universal app is attached to the
+[latest GitHub release](https://github.com/HockeyBoy123789/happywheels/releases/latest)
+as `HappyWheels-PainEdition-macOS.zip`. Unzip, right-click the app → Open (the
+build is ad-hoc signed, not notarized).
+
 ## Controls
 | Action | Key |
 |---|---|
@@ -41,13 +46,17 @@ Or open the folder in Godot: `~/Applications/Godot.app/Contents/MacOS/Godot --pa
 | 5 | Level 1 — Welcome to Pain | ✅ done |
 | 6 | Levels 2–5 + level select + save | ✅ done |
 | 7 | Audio, polish, smoke tests, README | ✅ done |
+| 8 | Standalone macOS app + GitHub release | ✅ done |
 
 ## File map
 ```
 project.godot          Godot project config
+export_presets.cfg     macOS export preset (universal, ad-hoc signed)
 run.sh                 one-command launcher (auto-imports on first run)
 CONTEXT.md             this file
 README.md              player-facing readme
+docs/                  README screenshots
+build/                 generated .app staging + release zip (gitignored)
 art/                   hand-authored SVG art (rider, vehicles, hazards, terrain,
                        backgrounds, UI) + Bangers/Oswald fonts + OFL licences
 audio/                 synthesized WAVs (engine, splat, crash, cannon, explosion,
@@ -66,7 +75,7 @@ src/
   hazards/             saw, crusher, cannon, mine, crate, barrel, platform,
                        spikes, cannonball, finish, killzone
   ui/                  ui_kit.gd
-tools/                 gen_art.py, gen_audio.py (reproducible generators)
+tools/                 gen_art.py, gen_audio.py, build_macos.sh, make_icon.gd
 tests/                 smoke.tscn, flow.tscn, shots.tscn, shot_one.tscn, scenario.tscn
 ```
 
@@ -111,6 +120,11 @@ tests/                 smoke.tscn, flow.tscn, shots.tscn, shot_one.tscn, scenari
   particles/splats fire, overlay and restart buttons work.
 - Final pass: removed dev-only debug scenes, reset save data to a fresh install,
   and re-ran smoke + flow after cleanup — both pass.
+- **Packaging:** built a universal macOS `.app` with Godot 4.7.2 export templates,
+  ad-hoc signed it, and verified the signature survives a zip round-trip. Ran the
+  packaged app headlessly with a temporary smoke hook: it built level 1, spawned
+  10 rider parts and drove from x=180 to x=1338. Published the source to GitHub and
+  attached `HappyWheels-PainEdition-macOS.zip` to the v1.0.0 release.
 
 ## Build log
 - **Start:** folder was empty. Verified macOS 27 / Apple M2 / 207 GB free.

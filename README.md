@@ -7,7 +7,22 @@ made for this project. Nothing is ripped from the original game.
 > **Content warning:** cartoon violence, dismemberment and blood. Gore can be
 > switched off in Settings or with **G** during play.
 
-## Run it
+![Happy Wheels: Pain Edition menu](docs/menu.png)
+![Gameplay in Welcome to Pain](docs/gameplay.png)
+
+## Download for macOS
+
+Grab the latest standalone app from the
+**[Releases page](https://github.com/HockeyBoy123789/happywheels/releases/latest)**:
+
+1. Download `HappyWheels-PainEdition-macOS.zip`.
+2. Unzip it and drag **Happy Wheels.app** into Applications (or anywhere you like).
+3. First launch: **right-click the app → Open → Open**. The build is ad-hoc signed,
+   not notarized by Apple, so macOS Gatekeeper asks for confirmation once.
+
+The app is a universal binary (Apple Silicon + Intel) and needs macOS 11 or newer.
+
+## Run from source
 
 ```bash
 ./run.sh

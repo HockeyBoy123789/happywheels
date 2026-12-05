@@ -30,6 +30,8 @@ common/max_physics_steps_per_frame=8
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 textures/default_filters/use_nearest_mipmap_filter=false
+textures/vram_compression/import_etc2_astc=true
+textures/vram_compression/import_s3tc_bptc=true
 environment/defaults/default_clear_color=Color(0.045, 0.05, 0.065, 1)
 anti_aliasing/quality/msaa_2d=2
 
