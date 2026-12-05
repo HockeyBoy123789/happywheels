@@ -17,8 +17,18 @@ Grab the latest standalone app from the
 
 1. Download `HappyWheels-PainEdition-macOS.zip`.
 2. Unzip it and drag **Happy Wheels.app** into Applications (or anywhere you like).
-3. First launch: **right-click the app → Open → Open**. The build is ad-hoc signed,
-   not notarized by Apple, so macOS Gatekeeper asks for confirmation once.
+3. First launch: macOS warns that the app can't be verified. Open
+   **System Settings → Privacy & Security**, scroll down to the message about
+   **Happy Wheels**, click **Open Anyway**, and authenticate. On older macOS you
+   can also right-click the app → **Open** → **Open**.
+   If macOS instead says the app is damaged, clear the download quarantine flag:
+
+   ```bash
+   xattr -dr com.apple.quarantine "/Applications/Happy Wheels.app"
+   ```
+
+   This is expected for an indie build that is ad-hoc signed but not notarized
+   by Apple — it is not malware.
 
 The app is a universal binary (Apple Silicon + Intel) and needs macOS 11 or newer.
 
