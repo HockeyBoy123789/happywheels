@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
+  <defs>
+    <pattern id="check" width="30" height="30" patternUnits="userSpaceOnUse">
+      <rect width="30" height="30" fill="#e9e3d5"/>
+      <rect width="15" height="15" fill="#17181c"/>
+      <rect x="15" y="15" width="15" height="15" fill="#17181c"/>
+    </pattern>
+  </defs>
+  <g stroke="#17181c" stroke-width="4" stroke-linejoin="round">
+    <rect x="14" y="70" width="18" height="230" fill="#5c6672"/>
+    <rect x="268" y="70" width="18" height="230" fill="#5c6672"/>
+    <rect x="0" y="292" width="300" height="8" fill="#39414a"/>
+    <rect x="14" y="30" width="272" height="46" fill="url(#check)"/>
+    <rect x="14" y="30" width="272" height="46" fill="none" stroke="#17181c" stroke-width="4"/>
+    <path d="M14 76 L286 76" stroke="#17181c" stroke-width="4"/>
+    <path d="M150 76 L150 14" stroke="#39414a" stroke-width="5"/>
+    <path d="M150 16 L196 26 L150 38 Z" fill="#b04a2f"/>
+    <path d="M14 90 L286 90" stroke="#e0a83c" stroke-width="5"/>
+    <g fill="#e9e3d5">
+      <circle cx="23" cy="200" r="3"/><circle cx="277" cy="200" r="3"/>
+      <circle cx="23" cy="260" r="3"/><circle cx="277" cy="260" r="3"/>
+    </g>
+    <path d="M50 140 C60 132 70 140 66 152 C74 148 80 156 74 164 C84 166 82 178 72 178 L52 178 Z" fill="#7e1616" opacity="0.85"/>
+  </g>
+</svg>

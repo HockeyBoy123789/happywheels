@@ -1,0 +1,35 @@
+{
+  "name": "Rooftop Rush",
+  "theme": "rooftop",
+  "ground_mat": "concrete",
+  "vehicle": "bmx",
+  "spawn": [180, 620],
+  "finish": [5800, 620],
+  "grounds": [
+    [[0, 620], [760, 620], [900, 560]],
+    [[1120, 620], [1720, 620], [1860, 560]],
+    [[2080, 640], [2680, 640], [2820, 580]],
+    [[3040, 620], [3640, 620], [3780, 560]],
+    [[4000, 620], [4600, 620], [4740, 560]],
+    [[4960, 620], [6000, 620]]
+  ],
+  "hazards": [
+    {"type": "saw", "x": 1350, "y": 560, "r": 54, "speed": 3.4, "axis": "x", "dist": 200, "osc_speed": 1.4},
+    {"type": "saw", "x": 2500, "y": 580, "r": 48, "speed": -3.0},
+    {"type": "mine", "x": 2200, "y": 608},
+    {"type": "crate", "x": 3200, "y": 480},
+    {"type": "crusher", "x": 3400, "y": 300, "w": 150, "h": 170, "travel": 150, "cycle": 2.6},
+    {"type": "cannon", "x": 3900, "y": 500, "angle": 180, "interval": 2.2, "power": 1250},
+    {"type": "barrel", "x": 4200, "y": 582},
+    {"type": "spikes", "x": 4400, "y": 620, "w": 160, "h": 56},
+    {"type": "platform", "x": 4850, "y": 470, "w": 210, "axis": "y", "dist": 120, "speed": 1.2},
+    {"type": "mine", "x": 5150, "y": 588},
+    {"type": "saw", "x": 5400, "y": 560, "r": 42, "speed": 4.0},
+    {"type": "cannon", "x": 5600, "y": 540, "angle": 180, "interval": 3.0, "power": 1150}
+  ],
+  "signs": [
+    {"text": "DO NOT LOOK DOWN", "pos": [130, 430], "size": 28},
+    {"text": "ALLEY OF REGRET", "pos": [930, 720], "size": 22},
+    {"text": "FINISH →", "pos": [5400, 480], "size": 26}
+  ]
+}

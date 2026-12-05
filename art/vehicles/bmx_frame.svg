@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="96" viewBox="0 0 150 96">
+  <!-- BMX frame, centered: axles at (17,80) and (133,80), seat (57,14), bars (117,12) -->
+  <g stroke="#17181c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M17 80 L57 16 L75 70 Z" fill="none" stroke="#b04a2f"/>
+    <path d="M57 16 L112 22 L75 70" fill="none" stroke="#b04a2f"/>
+    <path d="M75 70 L133 80" fill="none" stroke="#b04a2f"/>
+    <path d="M112 22 L133 80" fill="none" stroke="#8a929c"/>
+    <path d="M112 22 L118 8" fill="none" stroke="#8a929c" stroke-width="4"/>
+    <path d="M106 10 C114 5 124 6 130 12" fill="none" stroke="#2a2d34" stroke-width="5"/>
+    <path d="M106 10 L103 16 M130 12 L134 18" fill="none" stroke="#17181c" stroke-width="6"/>
+    <path d="M43 16 C48 10 64 10 69 16 C64 22 48 22 43 16 Z" fill="#2a2d34"/>
+    <path d="M75 70 m-11 0 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0" fill="#5c6672"/>
+    <path d="M75 70 L75 84" stroke="#5c6672" stroke-width="5"/>
+    <path d="M64 84 L86 84" stroke="#17181c" stroke-width="6"/>
+    <path d="M71 84 L64 91 M79 84 L86 91" stroke="#17181c" stroke-width="4"/>
+    <circle cx="17" cy="80" r="5" fill="#e0a83c"/>
+    <circle cx="133" cy="80" r="5" fill="#e0a83c"/>
+    <path d="M57 16 L60 10" stroke="#2a2d34" stroke-width="4"/>
+  </g>
+  <g fill="#d9694a" stroke="#17181c" stroke-width="2">
+    <path d="M47 12 C49 7 59 6 63 9 C61 13 51 15 47 12 Z"/>
+  </g>
+</svg>

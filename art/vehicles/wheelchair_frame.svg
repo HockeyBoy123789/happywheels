@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="130" height="110" viewBox="0 0 130 110">
+  <!-- Wheelchair frame. Rear axle (-38,18) => (27,73); front caster (46,44) => (111,99) -->
+  <g stroke="#17181c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M20 74 L30 26 L92 26 L96 74" fill="none" stroke="#8a929c"/>
+    <path d="M30 26 L28 8 C40 2 62 2 74 8 L72 26" fill="none" stroke="#8a929c"/>
+    <path d="M92 26 L100 60" fill="none" stroke="#8a929c"/>
+    <path d="M100 60 L116 84" fill="none" stroke="#8a929c"/>
+    <path d="M116 84 L118 96" fill="none" stroke="#5c6672"/>
+    <path d="M22 74 L96 74" stroke="#5c6672" stroke-width="6"/>
+    <path d="M30 26 C46 22 76 22 92 26" fill="none" stroke="#b04a2f" stroke-width="6"/>
+    <path d="M32 22 L32 4 L72 4 L72 22" fill="#b04a2f"/>
+    <path d="M32 12 L72 12" stroke="#7e2f1d" stroke-width="3"/>
+    <path d="M26 8 L78 8" stroke="#e0a83c" stroke-width="4"/>
+    <path d="M90 62 L106 62" stroke="#2a2d34" stroke-width="5"/>
+    <path d="M96 74 L110 92" stroke="#5c6672" stroke-width="4"/>
+    <circle cx="27" cy="73" r="7" fill="#e0a83c"/>
+    <circle cx="111" cy="99" r="4" fill="#e0a83c"/>
+  </g>
+</svg>

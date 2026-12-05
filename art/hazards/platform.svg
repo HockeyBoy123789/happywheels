@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="40" viewBox="0 0 240 40">
+  <defs>
+    <pattern id="d" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 24 L24 0" stroke="#5c6672" stroke-width="3"/>
+    </pattern>
+  </defs>
+  <g stroke="#17181c" stroke-width="3" stroke-linejoin="round">
+    <rect x="2" y="2" width="236" height="36" rx="3" fill="#5c6672"/>
+    <rect x="2" y="2" width="236" height="36" fill="url(#d)"/>
+    <rect x="2" y="2" width="236" height="7" fill="#8a929c"/>
+    <g fill="#17181c">
+      <circle cx="12" cy="10" r="2.4"/><circle cx="60" cy="10" r="2.4"/>
+      <circle cx="108" cy="10" r="2.4"/><circle cx="156" cy="10" r="2.4"/>
+      <circle cx="204" cy="10" r="2.4"/><circle cx="228" cy="10" r="2.4"/>
+      <circle cx="12" cy="31" r="2.4"/><circle cx="60" cy="31" r="2.4"/>
+      <circle cx="108" cy="31" r="2.4"/><circle cx="156" cy="31" r="2.4"/>
+      <circle cx="204" cy="31" r="2.4"/><circle cx="228" cy="31" r="2.4"/>
+    </g>
+    <g fill="#e0a83c">
+      <path d="M0 2 L12 2 L0 20 Z"/><path d="M24 2 L36 2 L12 20 Z"/>
+      <path d="M48 2 L60 2 L36 20 Z"/><path d="M72 2 L84 2 L60 20 Z"/>
+    </g>
+  </g>
+</svg>
