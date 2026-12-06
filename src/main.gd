@@ -222,9 +222,11 @@ func _build_levels_screen() -> Control:
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(t)
 
-	var cards := HBoxContainer.new()
-	cards.add_theme_constant_override("separation", 12)
-	cards.alignment = BoxContainer.ALIGNMENT_CENTER
+	var cards := GridContainer.new()
+	cards.columns = 4
+	cards.add_theme_constant_override("h_separation", 12)
+	cards.add_theme_constant_override("v_separation", 12)
+	cards.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	vb.add_child(cards)
 	for level in Global.LEVELS:
 		var lid := int(level.id)
@@ -240,29 +242,29 @@ func _build_levels_screen() -> Control:
 func _level_card(lid: int, level: Dictionary) -> PanelContainer:
 	var unlocked := Global.is_unlocked(lid)
 	var card := UIKit.panel(Color(0.08, 0.09, 0.11, 0.96), Color("0a0a0b"), 10, 3)
-	card.custom_minimum_size = Vector2(214, 338)
+	card.custom_minimum_size = Vector2(272, 252)
 	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 6)
+	vb.add_theme_constant_override("separation", 4)
 	card.add_child(vb)
 
-	var num := UIKit.title("%02d" % lid, 50, Global.COLORS.gold if unlocked else Global.COLORS.paper_dim)
+	var num := UIKit.title("%02d" % lid, 40, Global.COLORS.gold if unlocked else Global.COLORS.paper_dim)
 	num.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(num)
 
-	var nm := UIKit.label(str(level.name).to_upper(), 20, Global.COLORS.paper if unlocked else Global.COLORS.paper_dim)
+	var nm := UIKit.label(str(level.name).to_upper(), 17, Global.COLORS.paper if unlocked else Global.COLORS.paper_dim)
 	nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	nm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	nm.custom_minimum_size = Vector2(186, 56)
+	nm.custom_minimum_size = Vector2(228, 40)
 	vb.add_child(nm)
 
-	var blurb := UIKit.label(str(level.blurb), 13, Global.COLORS.paper_dim)
+	var blurb := UIKit.label(str(level.blurb), 12, Global.COLORS.paper_dim)
 	blurb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	blurb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	blurb.custom_minimum_size = Vector2(186, 64)
+	blurb.custom_minimum_size = Vector2(228, 38)
 	vb.add_child(blurb)
 
 	var best_text := "BEST " + Global.format_time(Global.best_time(lid)) if unlocked else "LOCKED"
-	var best := UIKit.label(best_text, 14, Global.COLORS.gold if unlocked else Global.COLORS.paper_dim)
+	var best := UIKit.label(best_text, 13, Global.COLORS.gold if unlocked else Global.COLORS.paper_dim)
 	best.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(best)
 
@@ -270,7 +272,8 @@ func _level_card(lid: int, level: Dictionary) -> PanelContainer:
 	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	vb.add_child(spacer)
 
-	var b := UIKit.button("PLAY" if unlocked else "LOCKED", 18, 172)
+	var b := UIKit.button("PLAY" if unlocked else "LOCKED", 16, 146)
+	b.custom_minimum_size = Vector2(146, 34)
 	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	b.disabled = not unlocked
 	if unlocked:

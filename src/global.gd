@@ -29,6 +29,21 @@ const LEVELS := [
 		"file": "res://levels/level_05.json",
 		"blurb": "Everything you have learned, all at once.",
 	},
+	{
+		"id": 6, "name": "Junkyard Jaunt", "theme": "construction",
+		"file": "res://levels/level_06.json",
+		"blurb": "Short gaps, loose junk, questionable brakes.",
+	},
+	{
+		"id": 7, "name": "Canal Crawl", "theme": "sewer",
+		"file": "res://levels/level_07.json",
+		"blurb": "A gentle cruise through everyone's least favourite canal.",
+	},
+	{
+		"id": 8, "name": "Sunset Spiral", "theme": "rooftop",
+		"file": "res://levels/level_08.json",
+		"blurb": "One last ride into the sunset. Probably literally.",
+	},
 ]
 
 const COLORS := {

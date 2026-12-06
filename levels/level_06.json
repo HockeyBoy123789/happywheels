@@ -1,0 +1,30 @@
+{
+  "name": "Junkyard Jaunt",
+  "theme": "construction",
+  "ground_mat": "concrete",
+  "vehicle": "bmx",
+  "spawn": [180, 620],
+  "finish": [5800, 640],
+  "grounds": [
+    [[0, 620], [820, 620], [980, 600]],
+    [[1140, 640], [1820, 640], [1980, 600]],
+    [[2140, 620], [2860, 620], [3020, 580]],
+    [[3180, 660], [3900, 660], [4060, 620]],
+    [[4180, 640], [5000, 640], [5140, 600]],
+    [[5260, 640], [6000, 640]]
+  ],
+  "hazards": [
+    {"type": "saw", "x": 1480, "y": 600, "r": 44, "speed": -2.8},
+    {"type": "saw", "x": 2350, "y": 580, "r": 42, "speed": 3.0, "axis": "x", "dist": 120, "osc_speed": 1.1},
+    {"type": "crate", "x": 2700, "y": 450},
+    {"type": "platform", "x": 3080, "y": 599, "w": 190, "axis": "x", "dist": 100, "speed": 1.0},
+    {"type": "barrel", "x": 3500, "y": 622},
+    {"type": "crate", "x": 4550, "y": 450},
+    {"type": "mine", "x": 5400, "y": 608}
+  ],
+  "signs": [
+    {"text": "JUNKYARD JAUNT", "pos": [120, 430], "size": 28},
+    {"text": "MOST OF THIS IS NOT GLUED DOWN", "pos": [1450, 470], "size": 22},
+    {"text": "FINISH →", "pos": [5450, 560], "size": 26}
+  ]
+}

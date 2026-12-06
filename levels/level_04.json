@@ -14,7 +14,7 @@
     [[4960, 620], [6000, 620]]
   ],
   "hazards": [
-    {"type": "saw", "x": 1350, "y": 560, "r": 54, "speed": 3.4, "axis": "x", "dist": 200, "osc_speed": 1.4},
+    {"type": "saw", "x": 1480, "y": 560, "r": 44, "speed": 3.4, "axis": "x", "dist": 180, "osc_speed": 1.4},
     {"type": "saw", "x": 2500, "y": 580, "r": 48, "speed": -3.0},
     {"type": "mine", "x": 2200, "y": 608},
     {"type": "crate", "x": 3200, "y": 480},
@@ -22,7 +22,7 @@
     {"type": "cannon", "x": 3900, "y": 500, "angle": 180, "interval": 2.2, "power": 1250},
     {"type": "barrel", "x": 4200, "y": 582},
     {"type": "spikes", "x": 4400, "y": 620, "w": 160, "h": 56},
-    {"type": "platform", "x": 4850, "y": 470, "w": 210, "axis": "y", "dist": 120, "speed": 1.2},
+    {"type": "platform", "x": 4850, "y": 590, "w": 210, "axis": "y", "dist": 80, "speed": 1.0},
     {"type": "mine", "x": 5150, "y": 588},
     {"type": "saw", "x": 5400, "y": 560, "r": 42, "speed": 4.0},
     {"type": "cannon", "x": 5600, "y": 540, "angle": 180, "interval": 3.0, "power": 1150}

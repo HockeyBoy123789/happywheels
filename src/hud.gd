@@ -19,6 +19,8 @@ var _msg_vb: VBoxContainer
 var _msg_title: Label
 var _msg_sub: Label
 var _msg_buttons: HBoxContainer
+var _death_banner: Control
+var _death_reason: Label
 var _pause: Control
 
 
@@ -70,6 +72,7 @@ func setup(game_node: Node, level: Dictionary, _data: Dictionary) -> void:
 	_root.add_child(_hint)
 
 	_build_message()
+	_build_death_banner()
 	_build_pause()
 
 
@@ -104,6 +107,39 @@ func _build_message() -> void:
 	_msg_buttons.alignment = BoxContainer.ALIGNMENT_CENTER
 	_msg_buttons.add_theme_constant_override("separation", 12)
 	_msg_vb.add_child(_msg_buttons)
+
+
+func _build_death_banner() -> void:
+	_death_banner = Control.new()
+	_death_banner.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_death_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_death_banner.visible = false
+	_root.add_child(_death_banner)
+
+	var wrap := CenterContainer.new()
+	wrap.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	wrap.anchor_top = 1.0
+	wrap.anchor_bottom = 1.0
+	wrap.offset_top = -140.0
+	wrap.offset_bottom = -16.0
+	wrap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_death_banner.add_child(wrap)
+
+	var panel := UIKit.panel(Color(0.05, 0.06, 0.07, 0.82), Color(0.02, 0.02, 0.03, 0.9), 8, 2)
+	wrap.add_child(panel)
+
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 2)
+	panel.add_child(vb)
+	var title := UIKit.title("YOU DIED", 28, Global.COLORS.blood_bright)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	vb.add_child(title)
+	_death_reason = UIKit.label("", 14, Global.COLORS.paper)
+	_death_reason.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	vb.add_child(_death_reason)
+	var hint := UIKit.label("PRESS  R  TO RESTART", 15, Global.COLORS.gold)
+	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	vb.add_child(hint)
 
 
 func _build_pause() -> void:
@@ -159,18 +195,16 @@ func _show_message(title: String, color: Color, sub: String, buttons: Array) -> 
 
 
 func show_death(reason: String) -> void:
-	_show_message(
-		"YOU DIED",
-		Global.COLORS.blood_bright,
-		reason.to_upper() + "\nPRESS R TO RESTART",
-		[
-			{"text": "RESTART", "cb": func(): restart_pressed.emit()},
-			{"text": "LEVEL SELECT", "cb": func(): levels_pressed.emit()},
-		]
-	)
+	# Keep the death UI small so the ragdoll and gore stay visible.
+	_message.visible = false
+	if _hint != null:
+		_hint.visible = false
+	_death_reason.text = reason.to_upper()
+	_death_banner.visible = true
 
 
 func show_win(time: float, is_best: bool, has_next: bool) -> void:
+	_death_banner.visible = false
 	var sub := "TIME  %s" % Global.format_time(time)
 	if is_best:
 		sub += "    —    NEW BEST!"
@@ -192,6 +226,7 @@ func hide_pause() -> void:
 
 func hide_message() -> void:
 	_message.visible = false
+	_death_banner.visible = false
 
 
 func set_time(t: float) -> void:

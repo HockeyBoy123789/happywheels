@@ -56,6 +56,19 @@ func _test_level(id: int) -> void:
 	if chassis.global_position.y > start_y + 900.0:
 		failures.append("level %d vehicle fell out of the world" % id)
 
+	# Ejecting should detach the rider from the vehicle without dismembering them.
+	if id == 1 and not g._player.dead:
+		var before_parts: int = rider.parts.size()
+		g._player.eject_rider()
+		for i in 4:
+			await get_tree().physics_frame
+		var broken := 0
+		for part in rider.parts.values():
+			if part.broken:
+				broken += 1
+		if rider.parts.size() != before_parts or broken > 0:
+			failures.append("eject dismembered rider (%d parts, %d broken)" % [rider.parts.size(), broken])
+
 	print("  level %d '%s' ok — dx=%.0f  state=%s  parts=%d" % [
 		id, Global.LEVELS[id - 1].name, dx, g.state, part_count
 	])

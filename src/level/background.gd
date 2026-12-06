@@ -14,7 +14,10 @@ func build(theme: String) -> void:
 	]
 	for def in layers:
 		var layer := ParallaxLayer.new()
-		layer.motion_scale = Vector2(float(def.scale), 1.0)
+		# The sky stays screen-fixed so flying high never reveals empty space;
+		# the treeline layers keep their original vertical parallax.
+		var vertical := 0.0 if str(def.name).ends_with("_sky") else 1.0
+		layer.motion_scale = Vector2(float(def.scale), vertical)
 		layer.motion_mirroring = Vector2(WIDTH, 0)
 		var spr := Sprite2D.new()
 		var path := "res://art/backgrounds/%s.svg" % def.name

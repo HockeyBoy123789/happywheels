@@ -14,8 +14,10 @@ var blood_cooldown := 0.0
 
 func _ready() -> void:
 	contact_monitor = true
-	max_contacts_reported = 8
-	continuous_cd = RigidBody2D.CCD_MODE_CAST_SHAPE
+	max_contacts_reported = 4
+	# Full shape CCD on the head (lethal impacts) and the chassis; the other
+	# limbs use the much cheaper ray CCD.
+	continuous_cd = RigidBody2D.CCD_MODE_CAST_SHAPE if is_head else RigidBody2D.CCD_MODE_CAST_RAY
 	can_sleep = false
 	angular_damp = 0.45
 	linear_damp = 0.05

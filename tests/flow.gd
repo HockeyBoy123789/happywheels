@@ -6,6 +6,7 @@ var failures: Array[String] = []
 
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	await get_tree().process_frame
 	var main: Node = load("res://scenes/main.tscn").instantiate()
 	add_child(main)
@@ -24,6 +25,11 @@ func _ready() -> void:
 		g.pause()
 		if not get_tree().paused:
 			failures.append("pause did not pause the tree")
+		var frozen_from: Vector2 = g._player.chassis.global_position
+		for i in 24:
+			await get_tree().process_frame
+		if g._player.chassis.global_position.distance_to(frozen_from) > 1.0:
+			failures.append("pause did not freeze the vehicle")
 		g.resume()
 		if get_tree().paused:
 			failures.append("resume did not unpause the tree")

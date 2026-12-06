@@ -20,6 +20,7 @@ var _blood: BloodSystem
 var _hud: HUD
 var _level_width := 8000.0
 var _death_recorded := false
+var _hud_tick := 0.0
 
 
 func _ready() -> void:
@@ -33,15 +34,18 @@ func _ready() -> void:
 
 	var bg := LevelBackground.new()
 	add_child(bg)
+	bg.process_mode = Node.PROCESS_MODE_PAUSABLE
 	bg.build(str(level.theme))
 
 	_blood = BloodSystem.new()
 	_blood.name = "Blood"
 	_blood.add_to_group("blood")
 	add_child(_blood)
+	_blood.process_mode = Node.PROCESS_MODE_PAUSABLE
 
 	_builder = LevelBuilder.new()
 	add_child(_builder)
+	_builder.process_mode = Node.PROCESS_MODE_PAUSABLE
 	level_info = _builder.build(level_data)
 	_level_width = float(level_info.width)
 	_builder.finished.connect(_on_finish)
@@ -50,12 +54,15 @@ func _ready() -> void:
 	_player.setup(str(level_data.get("vehicle", "bmx")), level_info.spawn)
 	_player.blood = _blood
 	add_child(_player)
+	_player.process_mode = Node.PROCESS_MODE_PAUSABLE
 	_player.died.connect(_on_death)
 	_player.ejected.connect(_on_ejected)
 
 	_camera = GameCamera.new()
 	add_child(_camera)
+	_camera.process_mode = Node.PROCESS_MODE_PAUSABLE
 	_camera.target = _player.chassis
+	_camera.ground_y = level_info.spawn.y
 	_camera.limit_left = 0
 	_camera.limit_right = int(_level_width)
 	_camera.limit_top = -1200
@@ -82,7 +89,11 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if state == "playing":
 		elapsed += delta
-		if _hud != null:
+		# The timer only needs to refresh a few times a second; re-shaping the
+		# label every frame is measurable CPU work.
+		_hud_tick += delta
+		if _hud != null and _hud_tick >= 0.05:
+			_hud_tick = 0.0
 			_hud.set_time(elapsed)
 
 

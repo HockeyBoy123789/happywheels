@@ -1,0 +1,31 @@
+{
+  "name": "Sunset Spiral",
+  "theme": "rooftop",
+  "ground_mat": "concrete",
+  "vehicle": "bmx",
+  "spawn": [180, 620],
+  "finish": [6400, 620],
+  "grounds": [
+    [[0, 620], [780, 620], [920, 560]],
+    [[1140, 640], [1900, 640], [2040, 580]],
+    [[2260, 620], [3000, 620], [3140, 560]],
+    [[3360, 640], [4100, 640], [4240, 580]],
+    [[4460, 620], [5200, 620], [5340, 560]],
+    [[5560, 620], [6500, 620]]
+  ],
+  "hazards": [
+    {"type": "platform", "x": 1030, "y": 570, "w": 190, "axis": "x", "dist": 100, "speed": 1.0},
+    {"type": "saw", "x": 1720, "y": 600, "r": 44, "speed": -3.2},
+    {"type": "crate", "x": 2500, "y": 450},
+    {"type": "cannon", "x": 3800, "y": 580, "angle": 180, "interval": 2.6, "power": 1200},
+    {"type": "barrel", "x": 4900, "y": 582},
+    {"type": "platform", "x": 5450, "y": 580, "w": 200, "axis": "y", "dist": 60, "speed": 1.0},
+    {"type": "mine", "x": 5900, "y": 608},
+    {"type": "saw", "x": 6150, "y": 600, "r": 40, "speed": 3.4}
+  ],
+  "signs": [
+    {"text": "SUNSET SPIRAL", "pos": [130, 430], "size": 28},
+    {"text": "MIND THE LAST GAP", "pos": [5150, 470], "size": 22},
+    {"text": "FINISH →", "pos": [6050, 540], "size": 26}
+  ]
+}

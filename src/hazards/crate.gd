@@ -9,7 +9,7 @@ var _area: Area2D
 
 func _ready() -> void:
 	global_position = Vector2(float(cfg.get("x", 0)), float(cfg.get("y", 0)))
-	mass = float(cfg.get("mass", 38))
+	mass = float(cfg.get("mass", 26))
 	gravity_scale = 1.0
 	collision_layer = 8
 	collision_mask = 1 | 2 | 4
@@ -49,9 +49,17 @@ func _physics_process(_delta: float) -> void:
 
 
 func _on_touch(body: Node) -> void:
+	# A crate resting against a foot, or one the player nudges along the road,
+	# should not be an instant loss. Only a crate that is genuinely falling
+	# onto the rider is lethal; otherwise it just shoves them around.
+	var falling := linear_velocity.y > 240.0 and linear_velocity.length() > 280.0
 	if body is Limb:
-		body.rider.call_deferred("instant_death", body, body.global_position, "crushed by a crate")
+		if falling:
+			body.rider.call_deferred("instant_death", body, body.global_position, "crushed by a crate")
+		elif body is RigidBody2D:
+			var shove := Vector2(linear_velocity.x * 0.35, minf(linear_velocity.y, 0.0) * 0.2)
+			body.apply_central_impulse(shove * body.mass * 1.5)
 	elif body is RigidBody2D and body.is_in_group("vehicle_chassis"):
-		var v = body.get_meta("vehicle")
-		if v != null:
-			v.kill_rider("crushed by a crate")
+		# Bumping a crate is a speed obstacle, not a death sentence.
+		if falling and linear_velocity.length() > 420.0:
+			Global.play_sfx("crash", -12.0, randf_range(1.3, 1.6))

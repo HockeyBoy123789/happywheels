@@ -63,6 +63,16 @@ func _build_ground(points_arr: Array) -> void:
 	var pts := _vecs(points_arr)
 	if pts.size() < 2:
 		return
+	# Add a short landing ramp to the left edge of main ground sections. Without
+	# it a bike that just clears a gap can catch its rear wheel on the vertical
+	# lip and get stuck there, which feels like the game cheating.
+	if pts[0].y < 900.0:
+		pts.insert(0, Vector2(pts[0].x - 64.0, pts[0].y + 30.0))
+	# If a main section ends on an upward ramp, give it a short flat launch lip.
+	# Otherwise the bike's frame can snag on the take-off edge and balance there.
+	var n := pts.size()
+	if n >= 2 and pts[n - 1].y < pts[n - 2].y - 4.0:
+		pts.append(Vector2(pts[n - 1].x + 70.0, pts[n - 1].y))
 	var poly := pts.duplicate()
 	poly.append(Vector2(pts[pts.size() - 1].x, BOTTOM))
 	poly.append(Vector2(pts[0].x, BOTTOM))

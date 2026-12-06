@@ -27,6 +27,22 @@ const BONES := [
 		"width": 15.0, "tex": "shin", "mass": 3.0, "threshold": 6500.0},
 ]
 
+## Angular PD "muscles" that hold the riding pose. k = stiffness, d = damping,
+## max = torque cap. They switch off when the rider is ejected or dies, so the
+## body goes limp exactly when it should.
+const MUSCLE := {
+	"torso": {"k": 2000000.0, "d": 160000.0, "max": 1200000.0},
+	"head": {"k": 200000.0, "d": 15000.0, "max": 200000.0},
+	"upper_arm_l": {"k": 60000.0, "d": 5000.0, "max": 80000.0},
+	"forearm_l": {"k": 50000.0, "d": 4000.0, "max": 60000.0},
+	"upper_arm_r": {"k": 60000.0, "d": 5000.0, "max": 80000.0},
+	"forearm_r": {"k": 50000.0, "d": 4000.0, "max": 60000.0},
+	"thigh_l": {"k": 200000.0, "d": 15000.0, "max": 250000.0},
+	"shin_l": {"k": 80000.0, "d": 6000.0, "max": 100000.0},
+	"thigh_r": {"k": 200000.0, "d": 15000.0, "max": 250000.0},
+	"shin_r": {"k": 80000.0, "d": 6000.0, "max": 100000.0},
+}
+
 var chassis: RigidBody2D
 var blood: Node = null
 var parts: Dictionary = {}
@@ -34,6 +50,8 @@ var alive := true
 var dead := false
 var ejected := false
 var death_reason := ""
+var _rest_rel: Dictionary = {}
+var _stun := 0.0
 
 
 func _ready() -> void:
@@ -96,6 +114,13 @@ func build(pose: Dictionary, chassis_body: RigidBody2D) -> void:
 		body.add_child(spr)
 		parts[name] = body
 		add_child(body)
+	# pass 1.5: remember the pose each muscle should hold, relative to its parent
+	for bone in BONES:
+		var body: Limb = parts[bone.name]
+		var parent_body: Node2D = chassis
+		if bone.parent != "chassis":
+			parent_body = parts[bone.parent]
+		_rest_rel[bone.name] = body.rotation - parent_body.rotation
 	# pass 2: joints
 	for bone in BONES:
 		var body: Limb = parts[bone.name]
@@ -120,17 +145,48 @@ func build(pose: Dictionary, chassis_body: RigidBody2D) -> void:
 			body.joints.append(hj)
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if not alive:
 		return
 	var torso: Limb = parts.get("torso")
 	if torso != null and torso.global_position.y > 1800.0:
 		die("fell out of the world")
+		return
+	if not ejected:
+		_apply_muscles(delta)
+
+
+func _apply_muscles(delta: float) -> void:
+	_stun = maxf(0.0, _stun - delta)
+	# A big hit briefly makes the body go slack, then the muscles re-engage.
+	var scale := 1.0 if _stun <= 0.0 else lerpf(0.0, 1.0, 1.0 - clampf(_stun / 0.45, 0.0, 1.0))
+	for bone in BONES:
+		var body: Limb = parts.get(bone.name)
+		if body == null or body.broken:
+			continue
+		var parent: RigidBody2D = chassis
+		if bone.parent != "chassis":
+			parent = parts.get(bone.parent) as RigidBody2D
+		if parent == null:
+			continue
+		var m: Dictionary = MUSCLE.get(bone.name, {})
+		if m.is_empty():
+			continue
+		var rel := body.rotation - parent.rotation
+		var target: float = float(_rest_rel.get(bone.name, rel))
+		var err := wrapf(target - rel, -PI, PI)
+		var rel_vel := body.angular_velocity - parent.angular_velocity
+		var torque := clampf(float(m.k) * err - float(m.d) * rel_vel, -float(m.max), float(m.max))
+		body.apply_torque(torque * scale)
 
 
 func report_impact(_part: Node, pos: Vector2, impulse: float) -> void:
+	if not alive:
+		return
 	if blood != null and Global.data.gore:
 		blood.spray(pos, Vector2.UP, clampf(impulse / 9000.0, 0.12, 1.1))
+	if impulse > 6500.0:
+		_stun = maxf(_stun, clampf(impulse / 26000.0, 0.12, 0.45))
 
 
 func break_part(part: Node, pos: Vector2, impulse: float) -> void:
@@ -142,7 +198,7 @@ func break_part(part: Node, pos: Vector2, impulse: float) -> void:
 			j.queue_free()
 	part.joints.clear()
 	if blood != null:
-		blood.spray(pos, Vector2.UP, clampf(impulse / 9000.0, 0.4, 1.7))
+		blood.spray(pos, Vector2.UP, clampf(impulse / 9000.0, 0.4, 1.7), true)
 		blood.add_splat(pos)
 	Global.play_sfx("splat", -3.0, randf_range(0.85, 1.15))
 	if part.is_head:
@@ -161,7 +217,7 @@ func instant_death(part: Node, pos: Vector2, reason: String) -> void:
 				j.queue_free()
 		part.joints.clear()
 	if blood != null:
-		blood.spray(pos, Vector2.UP, 2.0)
+		blood.spray(pos, Vector2.UP, 2.0, true)
 		for i in 7:
 			blood.add_splat(pos + Vector2(randf_range(-70, 70), randf_range(-50, 50)))
 	die(reason)
@@ -183,7 +239,7 @@ func die(reason: String) -> void:
 		head.joints.clear()
 	if blood != null:
 		var hp := head.global_position if head != null else global_position
-		blood.spray(hp, Vector2.UP, 2.0)
+		blood.spray(hp, Vector2.UP, 2.0, true)
 		for i in 8:
 			blood.add_splat(hp + Vector2(randf_range(-90, 90), randf_range(-60, 60)))
 	emit_signal("died", reason)
@@ -193,18 +249,23 @@ func eject() -> void:
 	if not alive:
 		return
 	ejected = true
+	# Only detach the rider from the vehicle. The rider's own joints stay intact
+	# so ejecting doesn't instantly dismember them.
 	for part in parts.values():
-		part.broken = true
+		var keep: Array[Joint2D] = []
 		for j in part.joints:
-			if is_instance_valid(j):
+			if not is_instance_valid(j):
+				continue
+			if j.node_a == chassis.get_path() or j.node_b == chassis.get_path():
 				j.queue_free()
-		part.joints.clear()
+			else:
+				keep.append(j)
+		part.joints = keep
 	var torso: Limb = parts.get("torso")
 	if torso != null:
-		torso.apply_central_impulse(Vector2(0.35, -1.0).normalized() * 7000.0)
-	var head: Limb = parts.get("head")
-	if head != null:
-		head.apply_central_impulse(Vector2(0.2, -1.0).normalized() * 4200.0)
+		# A firm but non-dismembering launch: the rider leaves the bike as one
+		# articulated body and only breaks up if the landing really deserves it.
+		torso.apply_central_impulse(Vector2(0.35, -1.0).normalized() * 9000.0)
 
 
 func get_torso() -> Node2D:

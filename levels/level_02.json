@@ -27,7 +27,7 @@
     {"type": "spikes", "x": 3440, "y": 1040, "w": 180, "h": 64},
     {"type": "spikes", "x": 4000, "y": 1040, "w": 180, "h": 64},
     {"type": "spikes", "x": 5480, "y": 1040, "w": 180, "h": 64},
-    {"type": "saw", "x": 1250, "y": 540, "r": 54, "speed": 3.0, "axis": "x", "dist": 150, "osc_speed": 1.2},
+    {"type": "saw", "x": 1400, "y": 540, "r": 44, "speed": 3.0, "axis": "x", "dist": 140, "osc_speed": 1.2},
     {"type": "saw", "x": 2150, "y": 560, "r": 46, "speed": -3.4},
     {"type": "saw", "x": 3150, "y": 560, "r": 48, "speed": 3.6},
     {"type": "crate", "x": 1900, "y": 480},
@@ -39,7 +39,7 @@
     {"type": "cannon", "x": 5000, "y": 590, "angle": 180, "interval": 2.4, "power": 1200},
     {"type": "mine", "x": 5150, "y": 662},
     {"type": "crate", "x": 5300, "y": 540},
-    {"type": "platform", "x": 2550, "y": 470, "w": 200, "axis": "x", "dist": 200, "speed": 1.1},
+    {"type": "platform", "x": 2550, "y": 575, "w": 200, "axis": "x", "dist": 160, "speed": 0.9},
     {"type": "cannon", "x": 5750, "y": 620, "angle": 180, "interval": 2.8, "power": 1150}
   ],
   "signs": [

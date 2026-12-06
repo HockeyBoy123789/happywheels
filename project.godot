@@ -1,18 +1,24 @@
 ; Engine configuration file.
 ; Happy Wheels — original homage built with Godot 4.7
+; Best edited through the Godot editor; some of these values are not obvious.
+; Format: [section] then param=value lines.
+
 config_version=5
 
 [application]
+
 config/name="Happy Wheels: Pain Edition"
 run/main_scene="res://scenes/main.tscn"
+config/quit_on_go_back=false
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://art/ui/icon.svg"
-config/quit_on_go_back=false
 
 [autoload]
+
 Global="*res://src/global.gd"
 
 [display]
+
 window/size/viewport_width=1280
 window/size/viewport_height=720
 window/size/window_width_override=1280
@@ -21,23 +27,24 @@ window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/handheld/orientation=1
 
-[physics]
-common/physics_ticks_per_second=120
-common/max_physics_steps_per_frame=8
-2d/default_gravity=1100.0
-
-[rendering]
-renderer/rendering_method="gl_compatibility"
-renderer/rendering_method.mobile="gl_compatibility"
-textures/default_filters/use_nearest_mipmap_filter=false
-textures/vram_compression/import_etc2_astc=true
-textures/vram_compression/import_s3tc_bptc=true
-environment/defaults/default_clear_color=Color(0.045, 0.05, 0.065, 1)
-anti_aliasing/quality/msaa_2d=2
-
 [layer_names]
+
 2d_physics/layer_1="world"
 2d_physics/layer_2="vehicle"
 2d_physics/layer_3="rider"
 2d_physics/layer_4="hazard"
 2d_physics/layer_5="trigger"
+
+[physics]
+
+common/physics_ticks_per_second=120
+common/max_physics_steps_per_frame=4
+2d/default_gravity=1100.0
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_s3tc_bptc=true
+textures/vram_compression/import_etc2_astc=true
+environment/defaults/default_clear_color=Color(0.045, 0.05, 0.065, 1)

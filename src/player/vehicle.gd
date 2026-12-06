@@ -8,10 +8,13 @@ signal ejected
 const MAX_SPEED := 950.0
 const MAX_REVERSE := 320.0
 const ENGINE_FORCE := 52000.0
-const LEAN_TORQUE := 380000.0
-const RIGHTING_TORQUE := 520000.0
-const RIGHTING_DAMP := 90000.0
-const MAX_RIGHTING := 900000.0
+const LEAN_RATE := 2.0
+const LEAN_GAIN := 6000000.0
+const LEAN_ASSIST := 7000000.0
+const LEAN_MAX := 24000000.0
+const RIGHTING_TORQUE := 18000000.0
+const RIGHTING_DAMP := 1500000.0
+const MAX_RIGHTING := 30000000.0
 
 var SPECS := {
 	"bmx": {
@@ -88,6 +91,7 @@ var control_enabled := true
 var on_ground := false
 var engine_player: AudioStreamPlayer2D = null
 var _speed := 0.0
+var _audio_tick := 0.0
 
 
 func setup(kind: String, pos: Vector2) -> void:
@@ -110,7 +114,7 @@ func _ready() -> void:
 	chassis.collision_mask = 1 | 8
 	chassis.continuous_cd = RigidBody2D.CCD_MODE_CAST_SHAPE
 	chassis.contact_monitor = true
-	chassis.max_contacts_reported = 8
+	chassis.max_contacts_reported = 4
 	chassis.can_sleep = false
 	var pm := PhysicsMaterial.new()
 	pm.friction = 0.0
@@ -194,15 +198,17 @@ func _physics_process(delta: float) -> void:
 				chassis.apply_central_force(forward * ENGINE_FORCE * throttle_in)
 			elif throttle_in < -0.1 and _speed > -MAX_REVERSE:
 				chassis.apply_central_force(forward * ENGINE_FORCE * throttle_in * 0.85)
-			if absf(lean_in) < 0.1:
+			if absf(lean_in) > 0.1:
+				_apply_lean(lean_in, 1.0)
+			else:
 				var ang := wrapf(chassis.rotation, -PI, PI)
 				var corr := -ang * RIGHTING_TORQUE - chassis.angular_velocity * RIGHTING_DAMP
 				chassis.apply_torque(clampf(corr, -MAX_RIGHTING, MAX_RIGHTING))
 		else:
 			if throttle_in > 0.1:
 				chassis.apply_central_force(forward * ENGINE_FORCE * 0.35 * throttle_in)
-		if absf(lean_in) > 0.1:
-			chassis.apply_torque(lean_in * LEAN_TORQUE)
+			if absf(lean_in) > 0.1:
+				_apply_lean(lean_in, 0.7)
 
 	# spinning wheels
 	for i in wheels.size():
@@ -210,8 +216,23 @@ func _physics_process(delta: float) -> void:
 		wheels[i].rotation = wheel_angles[i]
 
 	if engine_player != null:
-		engine_player.pitch_scale = clampf(0.65 + absf(_speed) / 850.0, 0.65, 2.1)
-		engine_player.volume_db = -24.0 + clampf(absf(_speed) / 900.0, 0.0, 1.0) * 12.0
+		_audio_tick += delta
+		if _audio_tick >= 0.08:
+			_audio_tick = 0.0
+			engine_player.pitch_scale = clampf(0.65 + absf(_speed) / 850.0, 0.65, 2.1)
+			engine_player.volume_db = -24.0 + clampf(absf(_speed) / 900.0, 0.0, 1.0) * 12.0
+
+
+func _apply_lean(lean_in: float, scale: float) -> void:
+	# Drive toward a target angular velocity instead of a raw constant torque.
+	# This makes both directions responsive without instantly flipping the bike.
+	var target_av := lean_in * LEAN_RATE * scale
+	var t := (target_av - chassis.angular_velocity) * LEAN_GAIN
+	# Forward lean has to lift the rear wheel against the front contact, so give
+	# it a feed-forward shove; otherwise it feels dead compared with wheelies.
+	if lean_in > 0.0:
+		t += lean_in * LEAN_ASSIST
+	chassis.apply_torque(clampf(t, -LEAN_MAX, LEAN_MAX))
 
 
 func _update_ground() -> void:
